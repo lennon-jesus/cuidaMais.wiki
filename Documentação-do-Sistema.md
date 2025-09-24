@@ -518,7 +518,7 @@ sequenceDiagram
 
 
 ##RF05
-
+```mermaid
 sequenceDiagram
     actor Usuario
     participant Interface
@@ -540,3 +540,4 @@ sequenceDiagram
     Interface ->> Controlador: checkPermission()
     Controlador ->> BancoDados: UPDATE status notificação
     end
+```
