@@ -458,7 +458,22 @@ Ação do usuário na interface de gerenciamento de perfis.
 Banco de dados local SQLite.  
 
 **Ação:**  
-1. Usuário seleciona a opção **Excl**
+1. Usuário seleciona a opção **Excluir Perfil**.  
+2. Sistema solicita autenticação biométrica ou PIN.  
+3. Se autenticado, o sistema remove o perfil e seus medicamentos associados do banco de dados.  
+4. Sistema atualiza a interface removendo o perfil da listagem.  
+
+**Fluxo Alternativo:**  
+- Se a autenticação falhar → o perfil **não é removido**.  
+
+**Pré-condição:**  
+Deve existir ao menos um perfil cadastrado.  
+
+**Pós-condição:**  
+O perfil e seus medicamentos associados são removidos definitivamente.  
+
+**Efeitos Colaterais:**  
+A exclusão é irreversível; pode causar perda permanente de dados do perfil. 
 
 
 ---
