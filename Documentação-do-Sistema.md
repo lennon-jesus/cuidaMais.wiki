@@ -358,6 +358,111 @@ Usuário possui pelo menos um medicamento cadastrado com horários definidos.
 
 ---
 
+## RF10 – Criar Perfil
+
+**Função:**  
+O sistema deve permitir que o usuário crie um novo perfil de uso no aplicativo.  
+
+**Descrição:**  
+O sistema deve permitir que o usuário informe um nome para o novo perfil, registrar essa informação no banco de dados local e disponibilizar o perfil criado na lista de perfis disponíveis para seleção futura.  
+
+**Entradas:**  
+- Nome do perfil  
+
+**Origem:**  
+Formulário de criação de perfil preenchido pelo usuário.  
+
+**Saída:**  
+- Confirmação da criação do perfil  
+- Perfil exibido na lista de perfis ativos  
+
+**Destino:**  
+Tabela `profile` no banco de dados local SQLite.  
+
+**Ação:**  
+1. Usuário seleciona a opção **Criar Perfil**.  
+2. Sistema solicita o nome do perfil.  
+3. Usuário preenche e confirma.  
+4. Sistema persiste o registro no banco de dados.  
+5. Sistema atualiza a listagem de perfis disponíveis.  
+
+**Pré-condição:**  
+O aplicativo deve estar em execução.  
+
+**Pós-condição:**  
+O perfil é criado e aparece na lista de perfis disponíveis.  
+
+**Efeitos Colaterais:**  
+Perfis com nomes duplicados podem ser criados caso não haja validação extra.  
+
+---
+
+## RF11 – Selecionar Perfil Ativo
+
+**Função:**  
+O sistema deve permitir que o usuário selecione um perfil previamente criado como ativo.  
+
+**Descrição:**  
+O sistema deve permitir que o usuário escolha um perfil existente na lista de perfis, e a partir disso, o sistema deve carregar todos os medicamentos e dados relacionados a esse perfil para serem utilizados no contexto atual do aplicativo.  
+
+**Entradas:**  
+- Seleção de um perfil existente  
+
+**Origem:**  
+Ação do usuário na interface de listagem de perfis.  
+
+**Saída:**  
+- Confirmação de seleção  
+- Carregamento dos medicamentos associados  
+
+**Destino:**  
+Contexto da sessão atual do usuário no aplicativo.  
+
+**Ação:**  
+1. Usuário acessa a lista de perfis.  
+2. Usuário seleciona um perfil.  
+3. Sistema define o perfil como ativo.  
+4. Sistema carrega os medicamentos vinculados ao perfil.  
+
+**Pré-condição:**  
+Deve existir ao menos um perfil cadastrado.  
+
+**Pós-condição:**  
+O perfil ativo passa a ser o contexto das operações do sistema.  
+
+**Efeitos Colaterais:**  
+Troca de perfil pode gerar perda de dados temporários não salvos em outro perfil.  
+
+---
+
+## RF12 – Excluir Perfil
+
+**Função:**  
+O sistema deve permitir que o usuário exclua um perfil previamente criado, mediante autenticação.  
+
+**Descrição:**  
+O sistema deve solicitar autenticação biométrica ou via PIN antes de excluir definitivamente um perfil e todos os seus medicamentos associados do banco de dados local.  
+
+**Entradas:**  
+- Seleção de perfil a ser excluído  
+- Autenticação biométrica ou PIN  
+
+**Origem:**  
+Ação do usuário na interface de gerenciamento de perfis.  
+
+**Saída:**  
+- Confirmação de exclusão  
+- Remoção do perfil e dos medicamentos associados  
+
+**Destino:**  
+Banco de dados local SQLite.  
+
+**Ação:**  
+1. Usuário seleciona a opção **Excl**
+
+
+---
+
 # Requisitos Não Funcionais
 
 ### Usabilidade
