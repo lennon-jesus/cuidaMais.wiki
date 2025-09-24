@@ -496,7 +496,4 @@ A exclusão é irreversível; pode causar perda permanente de dados do perfil.
 ### Acessibilidade
 - O sistema deve utilizar fontes legíveis e contraste adequado, facilitando leitura para idosos e pessoas com limitações visuais.  
 
-### Confiabilidade
-- O sistema deve funcionar sem dependência de conexão à internet, garantindo acesso local a todos os medicamentos cadastrados.  
-
 ---
