@@ -134,8 +134,9 @@ sequenceDiagram
         Interface ->> Usuario: Confirmação exibida
     end
 ```
-
+---
 ##RF05
+
 ```mermaid
 sequenceDiagram
     actor Usuario
