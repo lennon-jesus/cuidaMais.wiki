@@ -7,49 +7,68 @@ title: Diagrama de Classes - App Cuida+ (Alinhado aos RFs)
 classDiagram
     direction LR
 
-    class Usuario {
-        -idUsuario
-        -nome
-    }
+  class Profile {
+    +int id
+    +String name
+  }
 
-    class Medicamento {
-        -idMedicamento
-        -nome
-        -dosagem
-        -dataInicio
-        -dataFim
-        -observacoes 
-        -caminhoImagem 
-        +salvar() 
-        +excluir() 
-        +listarTodos()
-        +validarCampos() 
-    }
+  class Medicine {
+    +int id
+    +String medName
+    +String medDose
+    +List<TimeOfDay> medTimes
+    +String? imagePath
+    +String? observations
+    +List<bool> daysOfWeek
+    +int maxDoses
+    +int profileId
+  }
 
-    class Horario {
-        -idHorario
-        -hora: string
-    }
+  class DatabaseHelper {
+    +insertProfile(Profile)
+    +getProfiles() List<Profile>
+    +deleteProfile(int id)
+    +getMedsByProfile(int profileId) List<Medicine>
+  }
 
-    class HistoricoDose {
-        -idHistorico
-        -dataHoraTomada: datetime
-        +marcarComoTomada()
-    }
+  class HomeScreen {
+    -List<Profile> profiles
+    -Profile? activeProfile
+    +loadProfiles()
+    +deleteProfile(Profile)
+    +_showAddProfileDialog()
+  }
 
-    class Notificacao {
-        -idNotificacao
-        -mensagem: string
-        -dataHoraAgendada: datetime
-        +agendar()
-        +cancelar()
-    }
-
-    Usuario "1" -- "0..*" Medicamento : 
-    Medicamento "1" -- "1..*" Horario : 
-    Medicamento "1" -- "0..*" HistoricoDose :  
-    Horario -- Notificacao :  
+  Profile "1" --> "*" Medicine : possui
+  DatabaseHelper --> Profile
+  DatabaseHelper --> Medicine
+  HomeScreen --> Profile
+  HomeScreen --> DatabaseHelper
 ```
+
+---
+
+# Diagrama Relacional
+```mermaid
+erDiagram
+  PROFILE {
+    int id PK
+    string name
+  }
+
+  MEDICINE {
+    int id PK
+    string medName
+    string medDose
+    string imagePath
+    string observations
+    int maxDoses
+    int profileId FK
+  }
+
+  PROFILE ||--o{ MEDICINE : "possui"
+```
+
 
 ---
 
@@ -161,4 +180,31 @@ sequenceDiagram
     Interface ->> Controlador: checkPermission()
     Controlador ->> BancoDados: UPDATE status notificação
     end
+```
+
+---
+
+## RF12
+
+```mermaid
+sequenceDiagram
+  participant U as Usuário
+  participant UI as HomeScreen
+  participant A as LocalAuth
+  participant DBH as DatabaseHelper
+  participant DB as Banco de Dados
+
+  U ->> UI: Solicita exclusão do perfil
+  UI ->> A: Autenticar usuário
+  alt Autenticação válida
+    A -->> UI: Autenticado
+    UI ->> DBH: deleteProfile(profileId)
+    DBH ->> DB: DELETE FROM profile WHERE id=?
+    DB -->> DBH: Confirma exclusão
+    DBH -->> UI: Sucesso
+    UI -->> U: Perfil excluído
+  else Falha
+    A -->> UI: Autenticação falhou
+    UI -->> U: Perfil não removido
+  end
 ```
