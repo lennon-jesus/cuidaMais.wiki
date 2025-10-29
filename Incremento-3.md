@@ -255,12 +255,6 @@
 
 ---
 
-Aqui está o conteúdo formatado em **Markdown**, pronto para ser usado na **Wiki do GitHub** (com títulos, listas e formatação legível):
-
----
-
-
-
 # Requisitos Não Funcionais – Etapa Incremental
 
 ---
