@@ -484,25 +484,29 @@ details     TEXT (descrição adicional)
 
 ## Tabela: profiles
 
-Campo | Tipo    | Restrição                 | Descrição
-id    | INTEGER | PRIMARY KEY AUTOINCREMENT | Identificador único do perfil
-name  | TEXT    | NOT NULL                  | Nome do perfil
+- Campo | Tipo    | Restrição                 | Descrição
+- id    | INTEGER | PRIMARY KEY AUTOINCREMENT | Identificador único do perfil
+- name  | TEXT    | NOT NULL                  | Nome do perfil
 
 ---
 
 ## Tabela: medicine
 
-Campo            | Tipo    | Restrição                 | Descrição
-id               | INTEGER | PRIMARY KEY AUTOINCREMENT | Identificador único do medicamento
-medName          | TEXT    | —                         | Nome do medicamento
-medDose          | TEXT    | —                         | Dosagem do medicamento
-medTimes         | TEXT    | —                         | Horários em que o medicamento deve ser tomado (armazenado como string)
-imagePath        | TEXT    | —                         | Caminho da imagem do medicamento
-observations     | TEXT    | —                         | Observações adicionais sobre o medicamento
-daysOfWeek       | TEXT    | —                         | Dias da semana em que o medicamento deve ser tomado (armazenado como string)
-maxDoses         | INTEGER | —                         | Quantidade máxima de doses disponíveis
-takenDoses       | TEXT    | —                         | Doses já tomadas (armazenado como string)
-profileId        | INTEGER | FK → profiles.id          | Identifica a quem pertence o medicamento
-notificationType | TEXT    | —                         | Tipo de notificação (ex: imediata, adiada, silenciosa etc.)
+- Campo            | Tipo    | Restrição                 | Descrição
+- id               | INTEGER | PRIMARY KEY AUTOINCREMENT | Identificador único do medicamento
+- medName          | TEXT    | —                         | Nome do medicamento
+- medDose          | TEXT    | —                         | Dosagem do medicamento
+- medTimes         | TEXT    | —                         | Horários em que o medicamento deve ser tomado (armazenado como string)
+- imagePath        | TEXT    | —                         | Caminho da imagem do medicamento
+- observations     | TEXT    | —                         | Observações adicionais sobre o medicamento
+- daysOfWeek       | TEXT    | —                         | Dias da semana em que o medicamento deve ser tomado (armazenado como string)
+- maxDoses         | INTEGER | —                         | Quantidade máxima de doses disponíveis
+- takenDoses       | TEXT    | —                         | Doses já tomadas (armazenado como string)
+- profileId        | INTEGER | FK → profiles.id          | Identifica a quem pertence o medicamento
+- notificationType | TEXT    | —                         | Tipo de notificação (ex: imediata, adiada, silenciosa etc.)
 
-DER (Diagrama Entidade-Relacionamento)
+--- 
+
+# DER (Diagrama Entidade-Relacionamento)
+
+-
