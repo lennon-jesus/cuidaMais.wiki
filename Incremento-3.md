@@ -478,4 +478,37 @@ details     TEXT (descrição adicional)
 
 ---
 
-Quer que eu adicione também um **sumário com links internos** (ex: índice clicável no topo da Wiki)? Isso deixa a página bem mais navegável no GitHub.
+# Dicionário de Dados
+
+---
+
+<html><body>
+<!--StartFragment--><html><head></head><body>
+Campo | Tipo | Restrição | Descrição
+-- | -- | -- | --
+id | INTEGER | PRIMARY KEY AUTOINCREMENT | Identificador único do perfil
+name | TEXT | NOT NULL | Nome do perfil
+
+</body></html><!--EndFragment-->
+</body>
+</html>
+
+<html><body>
+<!--StartFragment--><html><head></head><body>
+Campo | Tipo | Restrição | Valor Padrão | Descrição
+-- | -- | -- | -- | --
+id | INTEGER | PRIMARY KEY AUTOINCREMENT | — | Identificador único do medicamento
+medName | TEXT | — | — | Nome do medicamento
+medDose | TEXT | — | — | Dosagem do medicamento
+medTimes | TEXT | — | — | Horários em que o medicamento deve ser tomado (armazenado como string)
+imagePath | TEXT | — | — | Caminho da imagem do medicamento
+observations | TEXT | — | — | Observações adicionais sobre o medicamento
+daysOfWeek | TEXT | — | — | Dias da semana em que o medicamento deve ser tomado (armazenado como string)
+maxDoses | INTEGER | — | 0 | Quantidade máxima de doses disponíveis
+takenDoses | TEXT | — | — | Doses já tomadas (armazenado como string)
+profileId | INTEGER | — | 0 | Chave estrangeira para profiles.id
+notificationType | TEXT | — | 'onTime' | Tipo de notificação para o medicamento
+
+</body></html><!--EndFragment-->
+</body>
+</html>
