@@ -488,7 +488,9 @@ Campo | Tipo    | Restrição                 | Descrição
 id    | INTEGER | PRIMARY KEY AUTOINCREMENT | Identificador único do perfil
 name  | TEXT    | NOT NULL                  | Nome do perfil
 
-Tabela: medicine
+---
+
+## Tabela: medicine
 
 Campo            | Tipo    | Restrição                 | Descrição
 id               | INTEGER | PRIMARY KEY AUTOINCREMENT | Identificador único do medicamento
