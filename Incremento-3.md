@@ -509,4 +509,29 @@ details     TEXT (descrição adicional)
 
 # DER (Diagrama Entidade-Relacionamento)
 
--
+```mermaid
+
+erDiagram
+    PROFILES {
+        INTEGER id PK
+        TEXT name
+    }
+
+    MEDICINE {
+        INTEGER id PK
+        TEXT medName
+        TEXT medDose
+        TEXT medTimes
+        TEXT imagePath
+        TEXT observations
+        TEXT daysOfWeek
+        INTEGER maxDoses
+        TEXT takenDoses
+        INTEGER profileId FK
+        TEXT notificationType
+    }
+
+    PROFILES ||--o{ MEDICINE : possui
+
+
+```
