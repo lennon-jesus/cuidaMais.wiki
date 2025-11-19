@@ -475,259 +475,265 @@ O perfil e seus medicamentos associados são removidos definitivamente.
 **Efeitos Colaterais:**  
 A exclusão é irreversível; pode causar perda permanente de dados do perfil. 
 
-RF13 – Apresentar Tela Inicial de Boas-Vindas (WelcomeScreen)
+## RF13 – Gerar Relatório de Doses Passadas
 
-Função
-Exibir uma primeira tela de apresentação quando o aplicativo for aberto pela primeira vez.
+### Função
+Permitir ao usuário visualizar um relatório completo das doses já administradas (histórico de medicações) para um perfil selecionado.
 
-Descrição
-O sistema deve identificar se o usuário já abriu o app antes usando a chave seenWelcome em SharedPreferences.
-Caso o valor seja false ou inexistente, a WelcomeScreen será exibida. Caso seja true, o app abre diretamente na HomeScreen.
+### Descrição
+O sistema deve carregar e exibir uma lista com todas as doses registradas anteriormente para o perfil ativo. O relatório deve ser exibido mesmo sem internet e sempre filtrado pelo perfil selecionado. A ordenação deve exibir primeiro os registros mais recentes.
 
-Entrada
-Valor booleano armazenado em SharedPreferences com chave seenWelcome.
+### Entrada
+ID do perfil ativo selecionado na interface.
 
-Origem
-Função main() após SharedPreferences.getInstance().
+### Origem
+Ação do usuário ao acessar a nova tela “Relatório de Medicação Passada” através da interface.
 
-Saída
-Exibição da WelcomeScreen ou diretamente da HomeScreen.
+### Saída
+Lista exibida contendo todos os registros históricos filtrados pelo perfil, em ordem decrescente de data/hora.
 
-Destino
-Tela principal do MaterialApp, no parâmetro home: do widget MedApp.
+### Destino
+Tela “Relatório de Medicação Passada”, que renderiza os itens via ListView ou widget equivalente.
 
-Ação (detalhada)
+### Ação (detalhada)
+1. O usuário acessa o relatório pela IU.
+2. A tela consulta o banco local (via DAO/DatabaseHelper ou SharedPreferences, conforme implementação de persistência).
+3. Executa uma query similar a:
+   ```sql
+   SELECT *
+   FROM historico_doses
+   WHERE perfil_id = ?
+   ORDER BY data DESC, hora DESC;
+Os resultados são convertidos para objetos exibíveis contendo:
 
-main() chama SharedPreferences.getInstance().
+nome do medicamento
 
-Executa prefs.getBool("seenWelcome") ?? false.
+dose
 
-O valor resultante é passado ao construtor MedApp(showWelcome: !seenWelcome).
+data
 
-No método build(), se showWelcome == true, o MaterialApp define home: WelcomeScreen().
+horário
 
-Caso contrário, home: HomeScreen() será usado.
+status (administrado, ignorado, atrasado, etc.)
 
-A tela renderiza normalmente via framework Flutter.
+Os itens são carregados em uma lista e renderizados na interface.
 
-Pré-condição
-Aplicativo executado com sucesso até o runApp().
-
-Pós-condição
-O usuário vê a tela correta conforme seu estado de primeira execução.
-
-Efeitos colaterais
-Nenhum relevante além da leitura de preferências antes do carregamento da UI.
-
-RF14 – Registrar Primeira Entrada do Usuário
-
-Função
-Definir permanentemente que o usuário já acessou o aplicativo pelo menos uma vez.
-
-Descrição
-Ao pressionar “Entrar” na WelcomeScreen, o sistema grava em SharedPreferences a chave seenWelcome = true e redireciona o usuário para a HomeScreen.
-
-Entrada
-Clique no botão “Entrar”.
-
-Origem
-Botão da WelcomeScreen que chama _goToHome(context).
-
-Saída
-Navegação para a HomeScreen.
-
-Destino
-Widget HomeScreen() carregado via Navigator.pushReplacement().
-
-Ação (detalhada)
-
-O método _goToHome(context) é acionado pelo botão.
-
-Executa SharedPreferences.getInstance().
-
-Chama prefs.setBool("seenWelcome", true).
-
-Em seguida, executa
-
-Navigator.pushReplacement(
-  context,
-  MaterialPageRoute(builder: (_) => const HomeScreen()),
-);
-
-
-A HomeScreen é apresentada ao usuário.
+Caso não haja registros, a tela exibe mensagem apropriada, como:
+"Nenhum histórico registrado para este perfil."
 
 Pré-condição
-Aplicativo renderizando a WelcomeScreen.
+Deve existir ao menos um perfil ativo previamente selecionado.
+
+Podem existir ou não registros históricos para o perfil.
 
 Pós-condição
-seenWelcome == true passa a evitar que a tela de boas-vindas seja exibida novamente.
+A interface apresenta o relatório completo, ordenado corretamente e exibido em até 2 segundos.
 
 Efeitos colaterais
-Persistência permanente da informação até desinstalação ou limpeza manual.
+Nenhum. A operação apenas consulta dados locais, sem modificar o banco.
 
-RF15 – Inicializar Notificações Locais no Boot
-
+RF14 – Exportar Relatório
 Função
-Garantir que o serviço de notificações seja configurado antes da interface do aplicativo ser exibida.
+Permitir que o usuário exporte o relatório de doses passadas para arquivo e compartilhe com outros aplicativos.
 
 Descrição
-O aplicativo deve inicializar a instância NotificationService e executar init() antes de chamar runApp().
+O sistema deve gerar um arquivo contendo o conteúdo exibido na tela do relatório, podendo ser exportado como .txt ou .json. O arquivo pode ser compartilhado por e-mail, WhatsApp, Drive ou salvo localmente usando o pacote share_plus ou equivalente.
 
 Entrada
-Nenhuma entrada direta do usuário.
+Ação do usuário clicando em “Exportar relatório” na tela correspondente.
 
 Origem
-Função main().
+Botão de exportação localizado na “Relatório de Medicação Passada”.
 
 Saída
-Plugin FlutterLocalNotificationsPlugin configurado para uso.
+Arquivo .txt ou .json contendo os mesmos dados exibidos na interface do relatório.
 
 Destino
-Objeto _notifications, membro interno de NotificationService.
+Aplicativo de compartilhamento selecionado pelo usuário ou armazenamento local do dispositivo.
 
 Ação (detalhada)
+O usuário clica em “Exportar”.
 
-main() executa:
+A tela recupera novamente os dados já carregados na lista.
 
-WidgetsFlutterBinding.ensureInitialized()
+Constrói uma estrutura de dados no formato selecionado:
 
-tz.initializeTimeZones()
+Texto estruturado (.txt) ou
 
-FlutterTimezone.getLocalTimezone()
+JSON (.json)
 
-Define o fuso local com tz.setLocalLocation(...).
+O arquivo temporário é criado no armazenamento local.
 
-Chama await NotificationService().init().
+O método do pacote share_plus é acionado para disponibilizar opções de compartilhamento.
 
-O método init() executa:
+O usuário seleciona o destino (WhatsApp, Gmail, Drive, salvar arquivo, etc.).
 
-Define AndroidInitializationSettings('@mipmap/ic_launcher').
-
-Cria InitializationSettings(android: ...).
-
-Executa _notifications.initialize(settings) com sucesso.
+O app realiza o envio, exibindo feedback visual.
 
 Pré-condição
-Aplicativo iniciado com código executando o main() corretamente.
+A tela do relatório deve estar carregada.
+
+Deve existir ao menos um registro ou o sistema deve exportar conteúdo vazio com aviso coerente.
 
 Pós-condição
-Sistema apto a agendar notificações com horário e fuso corretos.
+Arquivo válido gerado e compartilhável com o conteúdo correspondente ao relatório.
 
 Efeitos colaterais
-Pequeno atraso inicial durante configuração do plugin.
+Criação temporária de arquivo no dispositivo.
 
-RF16 – Agendar Notificação Semanal
-
+RF15 – Criar Backup Completo
 Função
-Permitir que o sistema dispare um lembrete semanal em horário programado pelo usuário.
+Gerar um backup local contendo todos os dados do aplicativo, inclusive perfis, medicamentos, preferências e configurações.
 
 Descrição
-O app deve agendar uma notificação local usando scheduleWeeklyNotification, permitindo definir ID, título, mensagem, horário e dia da semana.
+O backup deve gerar um único arquivo com extensão .cuidabkp, contendo os dados serializados em formato JSON e compactados ou criptografados. O arquivo pode ser salvo localmente ou compartilhado pelo usuário.
 
 Entrada
-Parâmetros:
-
-int id
-
-String title
-
-String body
-
-TimeOfDay time
-
-int weekday
+Ação do usuário clicando em “Gerar Backup” na interface de configuração/gerenciamento.
 
 Origem
-Chamada direta de código, oriunda da tela de cadastro/edição de lembretes.
+Botão da tela de configurações ou submenu equivalente.
 
 Saída
-Notificação agendada no sistema operacional.
+Arquivo .cuidabkp gerado com o conteúdo completo do estado atual do app.
 
 Destino
-Instância _notifications de NotificationService.
+Armazenamento local do dispositivo e/ou compartilhamento externo.
 
 Ação (detalhada)
+O usuário seleciona “Gerar Backup”.
 
-Código chama:
+O sistema coleta:
 
-NotificationService().scheduleWeeklyNotification(...)
+perfis cadastrados
 
+medicamentos
 
-O método:
+horários e lembretes associados
 
-Obtém o horário atual via tz.TZDateTime.now(tz.local).
+preferências de tema
 
-Calcula a próxima ocorrência do dia da semana e horário informados.
+flags como seenWelcome
 
-Garante ajuste para semana seguinte se o horário já passou.
+futuras tabelas, caso existam
 
-Chama _notifications.zonedSchedule(...) com parâmetros:
+Os dados são combinados em um único JSON.
 
-androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle
+O JSON é criptografado ou compactado.
 
-matchDateTimeComponents: DateTimeComponents.dayOfWeekAndTime
+Um arquivo .cuidabkp é criado no dispositivo.
 
-O agendamento é gravado pelo SO e executará automaticamente.
+O app exibe feedback visual via SnackBar ou AlertDialog.
+
+Opcionalmente, o sistema oferece compartilhamento imediato.
 
 Pré-condição
-NotificationService().init() já executado.
+Deve existir conteúdo previamente armazenado no app.
 
 Pós-condição
-Lembrete será disparado semanalmente no dia e horário definidos.
+Arquivo .cuidabkp válido e restaurável futuramente.
 
 Efeitos colaterais
-Notificações múltiplas podem ser acumuladas se IDs não forem organizados com cautela.
+Geração de arquivo local contendo todos os dados armazenados.
 
-RF17 – Formatar Dias da Semana para Texto
-
+RF16 – Restaurar Sistema a partir de Backup
 Função
-Converter o vetor de booleans de dias da semana para um texto exibível na interface.
+Restaurar completamente o conteúdo do app usando um arquivo .cuidabkp previamente criado.
 
 Descrição
-O sistema deve transformar uma lista de List<bool> onde cada posição representa um dia da semana (Seg → Dom) em uma string legível como “Seg, Qua, Sex”.
+O usuário seleciona um backup e o app deve restaurar integralmente o banco e configurações a partir dele. Antes da execução o sistema deve solicitar confirmação, informando que os dados existentes serão sobrescritos.
 
 Entrada
-Lista List<bool> days.
+Seleção de um arquivo .cuidabkp.
 
 Origem
-Chamadas diretas de telas que apresentam informações dos lembretes.
+Ação do usuário na tela de configurações ou gerenciamento do sistema.
 
 Saída
-Texto com dias selecionados ou indicações como “Nenhum dia” ou “Todos os dias”.
+Restabelecimento completo do estado do aplicativo.
 
 Destino
-Interface visual (textos de telas, cards, grupos de informações).
+Banco de dados local e ambientes de configuração (SharedPreferences, tema, lista de perfis e medicamentos).
 
 Ação (detalhada)
+Usuário escolhe “Restaurar Backup”.
 
-Função formatarDias(List<bool> days) é chamada pela UI.
+O sistema abre o seletor do sistema operacional para escolher um arquivo .cuidabkp.
 
-Ela verifica:
+Antes de prosseguir, exibe diálogo de confirmação.
 
-Se todos os valores são false, retorna "Nenhum dia".
+Após confirmação:
 
-Se todos são true, retorna "Todos os dias".
+O arquivo é lido e descriptografado/descompactado.
 
-Caso contrário, monta uma lista de strings usando os nomes:
+Os dados existentes são excluídos do banco.
 
-const nomes = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+Os dados do backup são regravados no banco local.
 
+Após inserção, o sistema:
 
-Percorre o vetor e adiciona à lista apenas os dias em que o valor é true.
+Recarrega perfis e medicamentos.
 
-Retorna a string final com join(', ').
+Reconfigura preferências.
+
+Caso existam notificações, agenda novamente.
 
 Pré-condição
-A lista deve ter exatamente 7 posições.
+Deve existir um arquivo .cuidabkp válido.
+
+O usuário deve autorizar a substituição do estado atual.
 
 Pós-condição
-A aplicação recebe uma string formatada para exibição correta.
+O aplicativo volta exatamente ao estado salvo no backup.
 
 Efeitos colaterais
-Nenhum.
+Perda permanente dos dados atuais caso não haja outro backup.
 
----
+RF17 – Reinicializar Aplicativo (Reset Geral)
+Função
+Retornar o app ao estado inicial, como se estivesse sendo executado pela primeira vez.
+
+Descrição
+O sistema deve remover todos os dados do aplicativo, incluindo perfis, medicamentos, preferências de tema, seenWelcome, e histórico. Após concluir, o app deve reiniciar exibindo novamente a tela de onboarding.
+
+Entrada
+Ação explícita do usuário clicando em “Resetar Aplicativo”.
+
+Origem
+Botão ou opção da tela de configurações.
+
+Saída
+Aplicativo retornado ao estado padrão sem dados persistidos.
+
+Destino
+Banco local e preferências (SharedPreferences).
+
+Ação (detalhada)
+O usuário seleciona “Resetar Aplicativo”.
+
+O sistema exibe uma caixa de confirmação.
+
+Com confirmação:
+
+Todas as tabelas do banco são limpas (perfis, medicamentos, histórico, backups locais).
+
+Preferências são zeradas:
+
+dart
+Copiar código
+seenWelcome = false;
+tema = default;
+outrasVariáveis… 
+O app recarrega a interface e volta a iniciar pelo fluxo de onboarding.
+
+Pré-condição
+Usuário informado do impacto da ação.
+
+Pós-condição
+Aplicativo volta ao estado de primeira instalação, sem dados anteriores.
+
+Efeitos colaterais
+Processo irreversível sem backup.
 
 # Requisitos Não Funcionais
 
