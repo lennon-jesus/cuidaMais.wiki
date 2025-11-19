@@ -229,7 +229,7 @@ sequenceDiagram
 
 DIAGRAMA ENTIDADE-RELACIONAMENTO (DER)
 
-erDiagram
+```erDiagram
 
     PERFIL {
         int perfil_id PK
@@ -281,4 +281,4 @@ erDiagram
     MEDICAMENTO ||--o{ HORARIO_MEDICACAO : tem
     PERFIL ||--o{ HISTORICO_DOSES : gera
     MEDICAMENTO ||--o{ HISTORICO_DOSES : registra
-
+```
