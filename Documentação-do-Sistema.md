@@ -552,58 +552,58 @@ Arquivo .txt ou .json contendo os mesmos dados exibidos na interface do relatór
 Aplicativo de compartilhamento selecionado pelo usuário ou armazenamento local do dispositivo.
 
 **Ação:**
-- O usuário clica em “Exportar”.
+1. O usuário clica em “Exportar”.
 
-- A tela recupera novamente os dados já carregados na lista.
+2. A tela recupera novamente os dados já carregados na lista.
 
-- Constrói uma estrutura de dados no formato selecionado:
+3. Constrói uma estrutura de dados no formato selecionado:
 
 Texto estruturado (.txt) ou
 
 JSON (.json)
 
-O arquivo temporário é criado no armazenamento local.
+4. O arquivo temporário é criado no armazenamento local.
 
-O método do pacote share_plus é acionado para disponibilizar opções de compartilhamento.
+5. O método do pacote share_plus é acionado para disponibilizar opções de compartilhamento.
 
-O usuário seleciona o destino (WhatsApp, Gmail, Drive, salvar arquivo, etc.).
+6. O usuário seleciona o destino (WhatsApp, Gmail, Drive, salvar arquivo, etc.).
 
-O app realiza o envio, exibindo feedback visual.
+7. O app realiza o envio, exibindo feedback visual.
 
-Pré-condição
-A tela do relatório deve estar carregada.
+**Pré-condição:**
+- A tela do relatório deve estar carregada.
 
-Deve existir ao menos um registro ou o sistema deve exportar conteúdo vazio com aviso coerente.
+- Deve existir ao menos um registro ou o sistema deve exportar conteúdo vazio com aviso coerente.
 
-Pós-condição
+**Pós-condição:**
 Arquivo válido gerado e compartilhável com o conteúdo correspondente ao relatório.
 
-Efeitos colaterais
+**Efeitos colaterais:**
 Criação temporária de arquivo no dispositivo.
 
-RF15 – Criar Backup Completo
-Função
+## RF15 – Criar Backup Completo
+**Função:**
 Gerar um backup local contendo todos os dados do aplicativo, inclusive perfis, medicamentos, preferências e configurações.
 
-Descrição
+**Descrição:**
 O backup deve gerar um único arquivo com extensão .cuidabkp, contendo os dados serializados em formato JSON e compactados ou criptografados. O arquivo pode ser salvo localmente ou compartilhado pelo usuário.
 
-Entrada
+**Entrada:**
 Ação do usuário clicando em “Gerar Backup” na interface de configuração/gerenciamento.
 
-Origem
+**Origem:**
 Botão da tela de configurações ou submenu equivalente.
 
-Saída
+**Saída:**
 Arquivo .cuidabkp gerado com o conteúdo completo do estado atual do app.
 
-Destino
+**Destino:**
 Armazenamento local do dispositivo e/ou compartilhamento externo.
 
-Ação 
-O usuário seleciona “Gerar Backup”.
+**Ação:**
+1. O usuário seleciona “Gerar Backup”.
 
-O sistema coleta:
+2. O sistema coleta:
 
 perfis cadastrados
 
@@ -617,23 +617,23 @@ flags como seenWelcome
 
 futuras tabelas, caso existam
 
-Os dados são combinados em um único JSON.
+3. Os dados são combinados em um único JSON.
 
-O JSON é criptografado ou compactado.
+4. O JSON é criptografado ou compactado.
 
-Um arquivo .cuidabkp é criado no dispositivo.
+5. Um arquivo .cuidabkp é criado no dispositivo.
 
-O app exibe feedback visual via SnackBar ou AlertDialog.
+6. O app exibe feedback visual via SnackBar ou AlertDialog.
 
-Opcionalmente, o sistema oferece compartilhamento imediato.
+7. Opcionalmente, o sistema oferece compartilhamento imediato.
 
-Pré-condição
+**Pré-condição:**
 Deve existir conteúdo previamente armazenado no app.
 
-Pós-condição
+**Pós-condição:**
 Arquivo .cuidabkp válido e restaurável futuramente.
 
-Efeitos colaterais
+**Efeitos colaterais:**
 Geração de arquivo local contendo todos os dados armazenados.
 
 RF16 – Restaurar Sistema a partir de Backup
