@@ -224,3 +224,73 @@ sequenceDiagram
     UI -->> U: Perfil não removido
   end
 ```
+
+---
+
+DIAGRAMA ENTIDADE-RELACIONAMENTO (DER) - INCREMENTO 4
+
++------------------+
+|      PERFIL      |
++------------------+
+| perfil_id (PK)   |
+| nome             |
+| idade            |
+| observacoes      |
++------------------+
+          |
+          | 1:N
+          |
++--------------------------+
+|      MEDICAMENTO         |
++--------------------------+
+| medicamento_id (PK)      |
+| perfil_id (FK)           |
+| nome                     |
+| dose                     |
+| quantidade               |
+| tipo                     |
+| observacoes              |
++--------------------------+
+          |
+          | 1:N
+          |
++-----------------------------+
+|      HORARIO_MEDICACAO      |
++-----------------------------+
+| horario_id (PK)             |
+| medicamento_id (FK)         |
+| hora                        |
+| repeticao_dias (lista bool) |
++-----------------------------+
+          |
+          | 1:N (novos incrementos)
+          |
++--------------------------------+
+|     HISTORICO_DOSES            |
++--------------------------------+
+| historico_id (PK)              |
+| perfil_id (FK)                 |
+| medicamento_id (FK)            |
+| data                           |
+| hora                           |
+| status (tomado, ignorado, etc) |
++--------------------------------+
+
+
++----------------------+
+|     CONFIG_APP       |
++----------------------+
+| config_id (PK)       |
+| tema                 |
+| seenWelcome (bool)   |
++----------------------+
+
+
++--------------------------+
+|     BACKUP_ARQUIVO       |
++--------------------------+
+| backup_id (PK)           |
+| caminho_arquivo          |
+| data_criado              |
+| tipo (JSON compactado)   |
++--------------------------+
