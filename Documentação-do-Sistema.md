@@ -475,6 +475,8 @@ O perfil e seus medicamentos associados são removidos definitivamente.
 **Efeitos Colaterais:**  
 A exclusão é irreversível; pode causar perda permanente de dados do perfil. 
 
+---
+
 ## RF13 – Gerar Relatório de Doses Passadas
 
 **Função:**
@@ -532,6 +534,8 @@ A interface apresenta o relatório completo, ordenado corretamente e exibido em 
 **Efeitos colaterais:**
 Nenhum. A operação apenas consulta dados locais, sem modificar o banco.
 
+---
+
 ## RF14 – Exportar Relatório
 **Função:**
 Permitir que o usuário exporte o relatório de doses passadas para arquivo e compartilhe com outros aplicativos.
@@ -580,6 +584,8 @@ Arquivo válido gerado e compartilhável com o conteúdo correspondente ao relat
 
 **Efeitos colaterais:**
 Criação temporária de arquivo no dispositivo.
+
+---
 
 ## RF15 – Criar Backup Completo
 **Função:**
@@ -636,103 +642,106 @@ Arquivo .cuidabkp válido e restaurável futuramente.
 **Efeitos colaterais:**
 Geração de arquivo local contendo todos os dados armazenados.
 
-RF16 – Restaurar Sistema a partir de Backup
-Função
+---
+
+## RF16 – Restaurar Sistema a partir de Backup
+**Função:**
 Restaurar completamente o conteúdo do app usando um arquivo .cuidabkp previamente criado.
 
-Descrição
+**Descrição:**
 O usuário seleciona um backup e o app deve restaurar integralmente o banco e configurações a partir dele. Antes da execução o sistema deve solicitar confirmação, informando que os dados existentes serão sobrescritos.
 
-Entrada
+**Entrada:**
 Seleção de um arquivo .cuidabkp.
 
-Origem
+**Origem:**
 Ação do usuário na tela de configurações ou gerenciamento do sistema.
 
-Saída
+**Saída:**
 Restabelecimento completo do estado do aplicativo.
 
-Destino
+**Destino:**
 Banco de dados local e ambientes de configuração (SharedPreferences, tema, lista de perfis e medicamentos).
 
-Ação 
-Usuário escolhe “Restaurar Backup”.
+**Ação:**
+1. Usuário escolhe “Restaurar Backup”.
 
-O sistema abre o seletor do sistema operacional para escolher um arquivo .cuidabkp.
+2. O sistema abre o seletor do sistema operacional para escolher um arquivo .cuidabkp.
 
-Antes de prosseguir, exibe diálogo de confirmação.
+3. Antes de prosseguir, exibe diálogo de confirmação.
 
-Após confirmação:
+4. Após confirmação:
 
-O arquivo é lido e descriptografado/descompactado.
+5. O arquivo é lido e descriptografado/descompactado.
 
-Os dados existentes são excluídos do banco.
+6. Os dados existentes são excluídos do banco.
 
-Os dados do backup são regravados no banco local.
+7. Os dados do backup são regravados no banco local.
 
-Após inserção, o sistema:
+8. Após inserção, o sistema:
 
-Recarrega perfis e medicamentos.
+9. Recarrega perfis e medicamentos.
 
-Reconfigura preferências.
+10. Reconfigura preferências.
 
-Caso existam notificações, agenda novamente.
+11. Caso existam notificações, agenda novamente.
 
-Pré-condição
-Deve existir um arquivo .cuidabkp válido.
+**Pré-condição:**
+- Deve existir um arquivo .cuidabkp válido.
 
-O usuário deve autorizar a substituição do estado atual.
+- O usuário deve autorizar a substituição do estado atual.
 
-Pós-condição
+**Pós-condição:**
 O aplicativo volta exatamente ao estado salvo no backup.
 
-Efeitos colaterais
+**Efeitos colaterais:**
 Perda permanente dos dados atuais caso não haja outro backup.
 
-RF17 – Reinicializar Aplicativo (Reset Geral)
-Função
+---
+
+## RF17 – Reinicializar Aplicativo (Reset Geral)
+**Função:**
 Retornar o app ao estado inicial, como se estivesse sendo executado pela primeira vez.
 
-Descrição
+**Descrição:**
 O sistema deve remover todos os dados do aplicativo, incluindo perfis, medicamentos, preferências de tema, seenWelcome, e histórico. Após concluir, o app deve reiniciar exibindo novamente a tela de onboarding.
 
-Entrada
+**Entrada:**
 Ação explícita do usuário clicando em “Resetar Aplicativo”.
 
-Origem
+**Origem:**
 Botão ou opção da tela de configurações.
 
-Saída
+**Saída:**
 Aplicativo retornado ao estado padrão sem dados persistidos.
 
-Destino
+**Destino:**
 Banco local e preferências (SharedPreferences).
 
-Ação 
-O usuário seleciona “Resetar Aplicativo”.
+**Ação:**
+1. O usuário seleciona “Resetar Aplicativo”.
 
-O sistema exibe uma caixa de confirmação.
+2. O sistema exibe uma caixa de confirmação.
 
-Com confirmação:
+3. Com confirmação: Todas as tabelas do banco são limpas (perfis, medicamentos, histórico, backups locais).
 
-Todas as tabelas do banco são limpas (perfis, medicamentos, histórico, backups locais).
-
-Preferências são zeradas:
+4. Preferências são zeradas:
 
 dart
 Copiar código
 seenWelcome = false;
 tema = default;
 outrasVariáveis… 
-O app recarrega a interface e volta a iniciar pelo fluxo de onboarding.
 
-Pré-condição
+5. O app recarrega a interface e volta a iniciar pelo fluxo de onboarding.
+
+**Pré-condição:**
 Usuário informado do impacto da ação.
 
-Pós-condição
+**Pós-condição:**
 Aplicativo volta ao estado de primeira instalação, sem dados anteriores.
 
-Efeitos colaterais
+**Efeitos colaterais:**
 Processo irreversível sem backup.
 
 # Requisitos Não Funcionais
@@ -753,46 +762,46 @@ Processo irreversível sem backup.
 ### Acessibilidade
 - O sistema deve utilizar fontes legíveis e contraste adequado, facilitando leitura para idosos e pessoas com limitações visuais.  
 
-RNF09 – Integridade do Backup
+### Integridade do Backup
 
-Descrição
+**Descrição:**
 O arquivo de backup deve preservar integralmente todos os dados exportados.
 
-Especificações técnicas
+**Especificações técnicas:**
 
-Estrutura em JSON padronizado.
+- Estrutura em JSON padronizado.
 
-Validação de integridade antes da restauração (ex.: verificar campos obrigatórios).
+- Validação de integridade antes da restauração (ex.: verificar campos obrigatórios).
 
-Arquivo deve possuir versão interna para compatibilidade futura.
+- Arquivo deve possuir versão interna para compatibilidade futura.
 
-Critério de aceitação
+**Critério de aceitação:**
 
 Backup restaurado com sucesso mantém 100% dos dados.
 
-RNF10 – Segurança do Backup
+### Segurança do Backup
 
-Descrição
+**Descrição:**
 O backup deve ser seguro para compartilhamento e armazenamento externo.
 
-Especificações técnicas
+**Especificações técnicas:**
 
-Estrutura compactada ou criptografada.
+- Estrutura compactada ou criptografada.
 
-Não incluir dados sensíveis além do necessário.
+- Não incluir dados sensíveis além do necessário.
 
-Nenhuma transmissão automática pela internet.
+- Nenhuma transmissão automática pela internet.
 
-Critério de aceitação
+**Critério de aceitação:**
 
-Arquivo não legível sem ferramenta própria do app.
+- Arquivo não legível sem ferramenta própria do app.
 
-RNF11 – Desempenho na geração e restauração
+- Desempenho na geração e restauração
 
-Descrição
+**Descrição:**
 Backup e restauração devem ocorrer de forma eficiente.
 
-Especificações técnicas
+**Especificações técnicas:**
 
 Geração e restauração devem concluir em até:
 
