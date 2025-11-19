@@ -532,31 +532,31 @@ A interface apresenta o relatório completo, ordenado corretamente e exibido em 
 Efeitos colaterais
 Nenhum. A operação apenas consulta dados locais, sem modificar o banco.
 
-RF14 – Exportar Relatório
-Função
+## RF14 – Exportar Relatório
+**Função:**
 Permitir que o usuário exporte o relatório de doses passadas para arquivo e compartilhe com outros aplicativos.
 
-Descrição
+**Descrição:**
 O sistema deve gerar um arquivo contendo o conteúdo exibido na tela do relatório, podendo ser exportado como .txt ou .json. O arquivo pode ser compartilhado por e-mail, WhatsApp, Drive ou salvo localmente usando o pacote share_plus ou equivalente.
 
-Entrada
+**Entrada:**
 Ação do usuário clicando em “Exportar relatório” na tela correspondente.
 
-Origem
+**Origem:**
 Botão de exportação localizado na “Relatório de Medicação Passada”.
 
-Saída
+**Saída:**
 Arquivo .txt ou .json contendo os mesmos dados exibidos na interface do relatório.
 
-Destino
+**Destino:**
 Aplicativo de compartilhamento selecionado pelo usuário ou armazenamento local do dispositivo.
 
-Ação (detalhada)
-O usuário clica em “Exportar”.
+**Ação:**
+- O usuário clica em “Exportar”.
 
-A tela recupera novamente os dados já carregados na lista.
+- A tela recupera novamente os dados já carregados na lista.
 
-Constrói uma estrutura de dados no formato selecionado:
+- Constrói uma estrutura de dados no formato selecionado:
 
 Texto estruturado (.txt) ou
 
