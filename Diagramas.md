@@ -227,70 +227,58 @@ sequenceDiagram
 
 ---
 
-DIAGRAMA ENTIDADE-RELACIONAMENTO (DER) - INCREMENTO 4
+DIAGRAMA ENTIDADE-RELACIONAMENTO (DER)
 
-+------------------+
-|      PERFIL      |
-+------------------+
-| perfil_id (PK)   |
-| nome             |
-| idade            |
-| observacoes      |
-+------------------+
-          |
-          | 1:N
-          |
-+--------------------------+
-|      MEDICAMENTO         |
-+--------------------------+
-| medicamento_id (PK)      |
-| perfil_id (FK)           |
-| nome                     |
-| dose                     |
-| quantidade               |
-| tipo                     |
-| observacoes              |
-+--------------------------+
-          |
-          | 1:N
-          |
-+-----------------------------+
-|      HORARIO_MEDICACAO      |
-+-----------------------------+
-| horario_id (PK)             |
-| medicamento_id (FK)         |
-| hora                        |
-| repeticao_dias (lista bool) |
-+-----------------------------+
-          |
-          | 1:N (novos incrementos)
-          |
-+--------------------------------+
-|     HISTORICO_DOSES            |
-+--------------------------------+
-| historico_id (PK)              |
-| perfil_id (FK)                 |
-| medicamento_id (FK)            |
-| data                           |
-| hora                           |
-| status (tomado, ignorado, etc) |
-+--------------------------------+
+erDiagram
 
+    PERFIL {
+        int perfil_id PK
+        string nome
+        int idade
+        string observacoes
+    }
 
-+----------------------+
-|     CONFIG_APP       |
-+----------------------+
-| config_id (PK)       |
-| tema                 |
-| seenWelcome (bool)   |
-+----------------------+
+    MEDICAMENTO {
+        int medicamento_id PK
+        int perfil_id FK
+        string nome
+        string dose
+        int quantidade
+        string tipo
+        string observacoes
+    }
 
+    HORARIO_MEDICACAO {
+        int horario_id PK
+        int medicamento_id FK
+        string hora
+        string repeticao_dias
+    }
 
-+--------------------------+
-|     BACKUP_ARQUIVO       |
-+--------------------------+
-| backup_id (PK)           |
-| caminho_arquivo          |
-| data_criado              |
-| tipo (JSON compactado)   |
-+--------------------------+
+    HISTORICO_DOSES {
+        int historico_id PK
+        int perfil_id FK
+        int medicamento_id FK
+        date data
+        string hora
+        string status
+    }
+
+    CONFIG_APP {
+        int config_id PK
+        string tema
+        bool seenWelcome
+    }
+
+    BACKUP_ARQUIVO {
+        int backup_id PK
+        string caminho_arquivo
+        date data_criado
+        string tipo
+    }
+
+    PERFIL ||--o{ MEDICAMENTO : possui
+    MEDICAMENTO ||--o{ HORARIO_MEDICACAO : tem
+    PERFIL ||--o{ HISTORICO_DOSES : gera
+    MEDICAMENTO ||--o{ HISTORICO_DOSES : registra
+
