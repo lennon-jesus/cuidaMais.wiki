@@ -753,4 +753,106 @@ Processo irreversível sem backup.
 ### Acessibilidade
 - O sistema deve utilizar fontes legíveis e contraste adequado, facilitando leitura para idosos e pessoas com limitações visuais.  
 
+RNF09 – Integridade do Backup
+
+Descrição
+O arquivo de backup deve preservar integralmente todos os dados exportados.
+
+Especificações técnicas
+
+Estrutura em JSON padronizado.
+
+Validação de integridade antes da restauração (ex.: verificar campos obrigatórios).
+
+Arquivo deve possuir versão interna para compatibilidade futura.
+
+Critério de aceitação
+
+Backup restaurado com sucesso mantém 100% dos dados.
+
+RNF10 – Segurança do Backup
+
+Descrição
+O backup deve ser seguro para compartilhamento e armazenamento externo.
+
+Especificações técnicas
+
+Estrutura compactada ou criptografada.
+
+Não incluir dados sensíveis além do necessário.
+
+Nenhuma transmissão automática pela internet.
+
+Critério de aceitação
+
+Arquivo não legível sem ferramenta própria do app.
+
+RNF11 – Desempenho na geração e restauração
+
+Descrição
+Backup e restauração devem ocorrer de forma eficiente.
+
+Especificações técnicas
+
+Geração e restauração devem concluir em até:
+
+3 segundos com até 100 medicamentos.
+
+Operações assíncronas (async/await) para não bloquear UI.
+
+Critério de aceitação
+
+Tempo máximo de 3 segundos em dispositivos de médio desempenho.
+
+RNF12 – Confiabilidade durante restauração e reinicialização
+
+Descrição
+O sistema deve manter consistência dos dados mesmo após operações destrutivas.
+
+Especificações técnicas
+
+Uso de transações SQLite para restauração total.
+
+Tratamento de exceções e rollback em caso de falha.
+
+Após reset ou restauração, notificações precisam ser reagendadas.
+
+Critério de aceitação
+
+Nenhum estado parcial é permitido (ou restaura tudo ou refaz nada).
+
+RNF13 – Usabilidade nos novos fluxos
+
+Descrição
+Operações de backup, restauração, relatório e reinicialização devem ser claras e fáceis de usar.
+
+Especificações técnicas
+
+Botões destacados com ícone e legenda.
+
+Exibir alertas antes de ações críticas (restaurar/reset).
+
+Apresentar feedback visual após cada operação.
+
+Critério de aceitação
+
+Usuários identificam corretamente cada função sem instruções externas.
+
+RNF14 – Armazenamento local obrigatório
+
+Descrição
+Todas as novas funcionalidades devem funcionar totalmente offline.
+
+Especificações técnicas
+
+Backup salvo via FilePicker ou armazenamento interno.
+
+Relatórios gerados localmente.
+
+Nenhuma requisição de rede.
+
+Critério de aceitação
+
+Teste em modo avião confirma funcionamento completo.
+
 ---
