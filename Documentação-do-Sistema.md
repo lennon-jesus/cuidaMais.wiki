@@ -475,6 +475,34 @@ O perfil e seus medicamentos associados são removidos definitivamente.
 **Efeitos Colaterais:**  
 A exclusão é irreversível; pode causar perda permanente de dados do perfil. 
 
+## RF14 – Apresentar Tela Inicial de Boas-Vindas (WelcomeScreen)
+
+### Função
+Exibir uma primeira tela de apresentação quando o aplicativo for aberto pela primeira vez.
+
+### Descrição
+O sistema deve verificar se o usuário já executou o app anteriormente, usando a chave `seenWelcome` em `SharedPreferences`.  
+Se o valor for `false` ou inexistente, a `WelcomeScreen` é apresentada. Caso seja `true`, o aplicativo abre diretamente na `HomeScreen`.
+
+### Entrada
+Valor booleano salvo em `SharedPreferences` com a chave `seenWelcome`.
+
+### Origem
+Função `main()` após `SharedPreferences.getInstance()`.
+
+### Saída
+Exibição da `WelcomeScreen` ou da `HomeScreen`.
+
+### Destino
+Tela inicial definida no parâmetro `home:` do widget `MedApp`.
+
+### Ação (detalhada)
+1. `main()` executa `SharedPreferences.getInstance()`.
+2. Realiza:  
+   ```dart
+   final seenWelcome = prefs.getBool("seenWelcome") ?? false;
+
+
 
 ---
 
