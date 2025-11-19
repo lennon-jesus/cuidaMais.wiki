@@ -475,34 +475,257 @@ O perfil e seus medicamentos associados são removidos definitivamente.
 **Efeitos Colaterais:**  
 A exclusão é irreversível; pode causar perda permanente de dados do perfil. 
 
-## RF14 – Apresentar Tela Inicial de Boas-Vindas (WelcomeScreen)
+RF13 – Apresentar Tela Inicial de Boas-Vindas (WelcomeScreen)
 
-### Função
+Função
 Exibir uma primeira tela de apresentação quando o aplicativo for aberto pela primeira vez.
 
-### Descrição
-O sistema deve verificar se o usuário já executou o app anteriormente, usando a chave `seenWelcome` em `SharedPreferences`.  
-Se o valor for `false` ou inexistente, a `WelcomeScreen` é apresentada. Caso seja `true`, o aplicativo abre diretamente na `HomeScreen`.
+Descrição
+O sistema deve identificar se o usuário já abriu o app antes usando a chave seenWelcome em SharedPreferences.
+Caso o valor seja false ou inexistente, a WelcomeScreen será exibida. Caso seja true, o app abre diretamente na HomeScreen.
 
-### Entrada
-Valor booleano salvo em `SharedPreferences` com a chave `seenWelcome`.
+Entrada
+Valor booleano armazenado em SharedPreferences com chave seenWelcome.
 
-### Origem
-Função `main()` após `SharedPreferences.getInstance()`.
+Origem
+Função main() após SharedPreferences.getInstance().
 
-### Saída
-Exibição da `WelcomeScreen` ou da `HomeScreen`.
+Saída
+Exibição da WelcomeScreen ou diretamente da HomeScreen.
 
-### Destino
-Tela inicial definida no parâmetro `home:` do widget `MedApp`.
+Destino
+Tela principal do MaterialApp, no parâmetro home: do widget MedApp.
 
-### Ação (detalhada)
-1. `main()` executa `SharedPreferences.getInstance()`.
-2. Realiza:  
-   ```dart
-   final seenWelcome = prefs.getBool("seenWelcome") ?? false;
+Ação (detalhada)
+
+main() chama SharedPreferences.getInstance().
+
+Executa prefs.getBool("seenWelcome") ?? false.
+
+O valor resultante é passado ao construtor MedApp(showWelcome: !seenWelcome).
+
+No método build(), se showWelcome == true, o MaterialApp define home: WelcomeScreen().
+
+Caso contrário, home: HomeScreen() será usado.
+
+A tela renderiza normalmente via framework Flutter.
+
+Pré-condição
+Aplicativo executado com sucesso até o runApp().
+
+Pós-condição
+O usuário vê a tela correta conforme seu estado de primeira execução.
+
+Efeitos colaterais
+Nenhum relevante além da leitura de preferências antes do carregamento da UI.
+
+RF14 – Registrar Primeira Entrada do Usuário
+
+Função
+Definir permanentemente que o usuário já acessou o aplicativo pelo menos uma vez.
+
+Descrição
+Ao pressionar “Entrar” na WelcomeScreen, o sistema grava em SharedPreferences a chave seenWelcome = true e redireciona o usuário para a HomeScreen.
+
+Entrada
+Clique no botão “Entrar”.
+
+Origem
+Botão da WelcomeScreen que chama _goToHome(context).
+
+Saída
+Navegação para a HomeScreen.
+
+Destino
+Widget HomeScreen() carregado via Navigator.pushReplacement().
+
+Ação (detalhada)
+
+O método _goToHome(context) é acionado pelo botão.
+
+Executa SharedPreferences.getInstance().
+
+Chama prefs.setBool("seenWelcome", true).
+
+Em seguida, executa
+
+Navigator.pushReplacement(
+  context,
+  MaterialPageRoute(builder: (_) => const HomeScreen()),
+);
 
 
+A HomeScreen é apresentada ao usuário.
+
+Pré-condição
+Aplicativo renderizando a WelcomeScreen.
+
+Pós-condição
+seenWelcome == true passa a evitar que a tela de boas-vindas seja exibida novamente.
+
+Efeitos colaterais
+Persistência permanente da informação até desinstalação ou limpeza manual.
+
+RF15 – Inicializar Notificações Locais no Boot
+
+Função
+Garantir que o serviço de notificações seja configurado antes da interface do aplicativo ser exibida.
+
+Descrição
+O aplicativo deve inicializar a instância NotificationService e executar init() antes de chamar runApp().
+
+Entrada
+Nenhuma entrada direta do usuário.
+
+Origem
+Função main().
+
+Saída
+Plugin FlutterLocalNotificationsPlugin configurado para uso.
+
+Destino
+Objeto _notifications, membro interno de NotificationService.
+
+Ação (detalhada)
+
+main() executa:
+
+WidgetsFlutterBinding.ensureInitialized()
+
+tz.initializeTimeZones()
+
+FlutterTimezone.getLocalTimezone()
+
+Define o fuso local com tz.setLocalLocation(...).
+
+Chama await NotificationService().init().
+
+O método init() executa:
+
+Define AndroidInitializationSettings('@mipmap/ic_launcher').
+
+Cria InitializationSettings(android: ...).
+
+Executa _notifications.initialize(settings) com sucesso.
+
+Pré-condição
+Aplicativo iniciado com código executando o main() corretamente.
+
+Pós-condição
+Sistema apto a agendar notificações com horário e fuso corretos.
+
+Efeitos colaterais
+Pequeno atraso inicial durante configuração do plugin.
+
+RF16 – Agendar Notificação Semanal
+
+Função
+Permitir que o sistema dispare um lembrete semanal em horário programado pelo usuário.
+
+Descrição
+O app deve agendar uma notificação local usando scheduleWeeklyNotification, permitindo definir ID, título, mensagem, horário e dia da semana.
+
+Entrada
+Parâmetros:
+
+int id
+
+String title
+
+String body
+
+TimeOfDay time
+
+int weekday
+
+Origem
+Chamada direta de código, oriunda da tela de cadastro/edição de lembretes.
+
+Saída
+Notificação agendada no sistema operacional.
+
+Destino
+Instância _notifications de NotificationService.
+
+Ação (detalhada)
+
+Código chama:
+
+NotificationService().scheduleWeeklyNotification(...)
+
+
+O método:
+
+Obtém o horário atual via tz.TZDateTime.now(tz.local).
+
+Calcula a próxima ocorrência do dia da semana e horário informados.
+
+Garante ajuste para semana seguinte se o horário já passou.
+
+Chama _notifications.zonedSchedule(...) com parâmetros:
+
+androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle
+
+matchDateTimeComponents: DateTimeComponents.dayOfWeekAndTime
+
+O agendamento é gravado pelo SO e executará automaticamente.
+
+Pré-condição
+NotificationService().init() já executado.
+
+Pós-condição
+Lembrete será disparado semanalmente no dia e horário definidos.
+
+Efeitos colaterais
+Notificações múltiplas podem ser acumuladas se IDs não forem organizados com cautela.
+
+RF17 – Formatar Dias da Semana para Texto
+
+Função
+Converter o vetor de booleans de dias da semana para um texto exibível na interface.
+
+Descrição
+O sistema deve transformar uma lista de List<bool> onde cada posição representa um dia da semana (Seg → Dom) em uma string legível como “Seg, Qua, Sex”.
+
+Entrada
+Lista List<bool> days.
+
+Origem
+Chamadas diretas de telas que apresentam informações dos lembretes.
+
+Saída
+Texto com dias selecionados ou indicações como “Nenhum dia” ou “Todos os dias”.
+
+Destino
+Interface visual (textos de telas, cards, grupos de informações).
+
+Ação (detalhada)
+
+Função formatarDias(List<bool> days) é chamada pela UI.
+
+Ela verifica:
+
+Se todos os valores são false, retorna "Nenhum dia".
+
+Se todos são true, retorna "Todos os dias".
+
+Caso contrário, monta uma lista de strings usando os nomes:
+
+const nomes = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+
+
+Percorre o vetor e adiciona à lista apenas os dias em que o valor é true.
+
+Retorna a string final com join(', ').
+
+Pré-condição
+A lista deve ter exatamente 7 posições.
+
+Pós-condição
+A aplicação recebe uma string formatada para exibição correta.
+
+Efeitos colaterais
+Nenhum.
 
 ---
 
