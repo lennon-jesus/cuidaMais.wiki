@@ -477,25 +477,25 @@ A exclusão é irreversível; pode causar perda permanente de dados do perfil.
 
 ## RF13 – Gerar Relatório de Doses Passadas
 
-### Função
+**Função:**
 Permitir ao usuário visualizar um relatório completo das doses já administradas (histórico de medicações) para um perfil selecionado.
 
-### Descrição
+**Descrição:**
 O sistema deve carregar e exibir uma lista com todas as doses registradas anteriormente para o perfil ativo. O relatório deve ser exibido mesmo sem internet e sempre filtrado pelo perfil selecionado. A ordenação deve exibir primeiro os registros mais recentes.
 
-### Entrada
+**Entrada:**
 ID do perfil ativo selecionado na interface.
 
-### Origem
+**Origem:**
 Ação do usuário ao acessar a nova tela “Relatório de Medicação Passada” através da interface.
 
-### Saída
+**Saída:**
 Lista exibida contendo todos os registros históricos filtrados pelo perfil, em ordem decrescente de data/hora.
 
-### Destino
+**Destino:**
 Tela “Relatório de Medicação Passada”, que renderiza os itens via ListView ou widget equivalente.
 
-### Ação (detalhada)
+**Ação:**
 1. O usuário acessa o relatório pela IU.
 2. A tela consulta o banco local (via DAO/DatabaseHelper ou SharedPreferences, conforme implementação de persistência).
 3. Executa uma query similar a:
@@ -504,7 +504,7 @@ Tela “Relatório de Medicação Passada”, que renderiza os itens via ListVie
    FROM historico_doses
    WHERE perfil_id = ?
    ORDER BY data DESC, hora DESC;
-Os resultados são convertidos para objetos exibíveis contendo:
+4. Os resultados são convertidos para objetos exibíveis contendo:
 
 nome do medicamento
 
@@ -516,20 +516,20 @@ horário
 
 status (administrado, ignorado, atrasado, etc.)
 
-Os itens são carregados em uma lista e renderizados na interface.
+5. Os itens são carregados em uma lista e renderizados na interface.
 
-Caso não haja registros, a tela exibe mensagem apropriada, como:
+6. Caso não haja registros, a tela exibe mensagem apropriada, como:
 "Nenhum histórico registrado para este perfil."
 
-Pré-condição
-Deve existir ao menos um perfil ativo previamente selecionado.
+**Pré-condição:**
+- Deve existir ao menos um perfil ativo previamente selecionado.
 
-Podem existir ou não registros históricos para o perfil.
+- Podem existir ou não registros históricos para o perfil.
 
-Pós-condição
+**Pós-condição:**
 A interface apresenta o relatório completo, ordenado corretamente e exibido em até 2 segundos.
 
-Efeitos colaterais
+**Efeitos colaterais:**
 Nenhum. A operação apenas consulta dados locais, sem modificar o banco.
 
 ## RF14 – Exportar Relatório
@@ -600,7 +600,7 @@ Arquivo .cuidabkp gerado com o conteúdo completo do estado atual do app.
 Destino
 Armazenamento local do dispositivo e/ou compartilhamento externo.
 
-Ação (detalhada)
+Ação 
 O usuário seleciona “Gerar Backup”.
 
 O sistema coleta:
@@ -655,7 +655,7 @@ Restabelecimento completo do estado do aplicativo.
 Destino
 Banco de dados local e ambientes de configuração (SharedPreferences, tema, lista de perfis e medicamentos).
 
-Ação (detalhada)
+Ação 
 Usuário escolhe “Restaurar Backup”.
 
 O sistema abre o seletor do sistema operacional para escolher um arquivo .cuidabkp.
@@ -708,7 +708,7 @@ Aplicativo retornado ao estado padrão sem dados persistidos.
 Destino
 Banco local e preferências (SharedPreferences).
 
-Ação (detalhada)
+Ação 
 O usuário seleciona “Resetar Aplicativo”.
 
 O sistema exibe uma caixa de confirmação.
