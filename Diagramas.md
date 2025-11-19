@@ -225,6 +225,9 @@ sequenceDiagram
   end
 ```
 
+<img width="1280" height="853" alt="image" src="https://github.com/user-attachments/assets/468f02e7-7ece-474f-9ff0-ebd6f36cddca" />
+
+
 ---
 
 DIAGRAMA ENTIDADE-RELACIONAMENTO (DER)
