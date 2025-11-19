@@ -229,7 +229,8 @@ sequenceDiagram
 
 DIAGRAMA ENTIDADE-RELACIONAMENTO (DER)
 
-```erDiagram
+```mermaid
+erDiagram
 
     PERFIL {
         int perfil_id PK
