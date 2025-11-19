@@ -744,25 +744,37 @@ Aplicativo volta ao estado de primeira instalação, sem dados anteriores.
 **Efeitos colaterais:**
 Processo irreversível sem backup.
 
+---
+
 # Requisitos Não Funcionais
 
-### Usabilidade
+## Usabilidade
 - O sistema deve possuir interface simples, clara e intuitiva, priorizando usuários com baixa familiaridade com tecnologia.  
 - O sistema deve exibir mensagens curtas e objetivas.  
 
-### Manutenibilidade
+---
+
+## Manutenibilidade
 - O código deve conter comentários/documentação em pelo menos 80% das funções.  
 
-### Desempenho
+---
+
+## Desempenho
 - O sistema deve permitir cadastro e exibição de até 100 medicamentos sem degradação perceptível de desempenho.  
 
-### Portabilidade
+---
+
+## Portabilidade
 - O sistema deve ser executável em dispositivos Android e iOS sem necessidade de conexão com a internet.  
 
-### Acessibilidade
-- O sistema deve utilizar fontes legíveis e contraste adequado, facilitando leitura para idosos e pessoas com limitações visuais.  
+---
 
-### Integridade do Backup
+## Acessibilidade
+- O sistema deve utilizar fontes legíveis e contraste adequado, facilitando leitura para idosos e pessoas com limitações visuais. 
+
+--- 
+
+## Integridade do Backup
 
 **Descrição:**
 O arquivo de backup deve preservar integralmente todos os dados exportados.
@@ -779,7 +791,7 @@ O arquivo de backup deve preservar integralmente todos os dados exportados.
 
 Backup restaurado com sucesso mantém 100% dos dados.
 
-### Segurança do Backup
+## Segurança do Backup
 
 **Descrição:**
 O backup deve ser seguro para compartilhamento e armazenamento externo.
@@ -809,16 +821,16 @@ Geração e restauração devem concluir em até:
 
 Operações assíncronas (async/await) para não bloquear UI.
 
-Critério de aceitação
+**Critério de aceitação:**
 
 Tempo máximo de 3 segundos em dispositivos de médio desempenho.
 
-RNF12 – Confiabilidade durante restauração e reinicialização
+## Confiabilidade durante restauração e reinicialização
 
-Descrição
+**Descrição:**
 O sistema deve manter consistência dos dados mesmo após operações destrutivas.
 
-Especificações técnicas
+**Especificações técnicas:**
 
 Uso de transações SQLite para restauração total.
 
@@ -826,13 +838,13 @@ Tratamento de exceções e rollback em caso de falha.
 
 Após reset ou restauração, notificações precisam ser reagendadas.
 
-Critério de aceitação
+**Critério de aceitação:**
 
 Nenhum estado parcial é permitido (ou restaura tudo ou refaz nada).
 
-RNF13 – Usabilidade nos novos fluxos
+## Usabilidade nos novos fluxos
 
-Descrição
+**Descrição:**
 Operações de backup, restauração, relatório e reinicialização devem ser claras e fáceis de usar.
 
 Especificações técnicas
@@ -843,25 +855,25 @@ Exibir alertas antes de ações críticas (restaurar/reset).
 
 Apresentar feedback visual após cada operação.
 
-Critério de aceitação
+**Critério de aceitação:**
 
 Usuários identificam corretamente cada função sem instruções externas.
 
-RNF14 – Armazenamento local obrigatório
+## Armazenamento local obrigatório
 
-Descrição
+**Descrição:**
 Todas as novas funcionalidades devem funcionar totalmente offline.
 
-Especificações técnicas
+**Especificações técnicas:**
 
-Backup salvo via FilePicker ou armazenamento interno.
+- Backup salvo via FilePicker ou armazenamento interno.
 
-Relatórios gerados localmente.
+- Relatórios gerados localmente.
 
-Nenhuma requisição de rede.
+- Nenhuma requisição de rede.
 
-Critério de aceitação
+**Critério de aceitação:**
 
-Teste em modo avião confirma funcionamento completo.
+- Teste em modo avião confirma funcionamento completo.
 
 ---
