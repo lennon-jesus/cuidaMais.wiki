@@ -611,17 +611,17 @@ Armazenamento local do dispositivo e/ou compartilhamento externo.
 
 2. O sistema coleta:
 
-perfis cadastrados
+ -- perfis cadastrados
 
-medicamentos
+ -- medicamentos
 
-horários e lembretes associados
+ -- horários e lembretes associados
 
-preferências de tema
+ -- preferências de tema
 
-flags como seenWelcome
+ -- flags como seenWelcome
 
-futuras tabelas, caso existam
+ -- futuras tabelas, caso existam
 
 3. Os dados são combinados em um único JSON.
 
