@@ -1,4 +1,4 @@
-# Diagrama de Classes - App Cuida+ 
+# Diagrama de Classes 
 ```mermaid
 classDiagram
     direction LR
