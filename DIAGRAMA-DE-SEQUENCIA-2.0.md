@@ -1,4 +1,4 @@
-# Diagrama de Classes - App Cuida+ (Alinhado aos RFs)
+# Diagrama de Classes - App Cuida+ 
 ```mermaid
 classDiagram
     direction LR
@@ -68,7 +68,7 @@ erDiagram
 
 ---
 
-# Diagrama de Caso de Uso - App de Gerenciamento de Medicamentos
+# Diagrama de Caso de Uso 
 ```mermaid
 flowchart LR
  subgraph subGraph0["Gerenciar Medicamentos"]
