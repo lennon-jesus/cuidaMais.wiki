@@ -23,7 +23,6 @@ O sistema permite:
 - Lennon Jesus  
 - Nathielly Silva  
 - Gabriel Biasi
-- Lucas de Paula
 - Paulo Vitor de Souza  
 
 
