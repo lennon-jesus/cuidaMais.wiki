@@ -188,7 +188,7 @@ A: Quantidade que você ainda tem. Diminui cada vez que marca "Tomada".
 A: Sim. Os dados ficam apenas no celular, a não ser que você faça o backup manualmente na tela de configurações.
 
 **P: Como desabilitar notificações?**
-A: Abra o medicamento, remova todos os horários.
+A: Abra o medicamento, remova todos os horários ou selecione o tipo de notificação "Não notificar". Para desativar notificações de todo o app, você pode abrir as configurações do app no celular e desativar a permissão de notificações.
 
 **P: Funciona sem internet?**
 A: Sim! O app é 100% offline.
