@@ -35,7 +35,6 @@ graph TB
         UC_Notify["<b>UC_Notify</b><br/>Agendar Notificações"]
         UC_Persist["<b>UC_Persist</b><br/>Persistir Dados<br/>em Banco Local"]
         UC_Load["<b>UC_Load</b><br/>Carregar Dados<br/>do Banco"]
-    end
     
     %% Actors
     User["👤<br/><b>Usuário Principal</b><br/>(Paciente/Responsável)"]
@@ -125,32 +124,32 @@ graph TB
     UC07 -.->|specializes| UC01
 
     %% Styling
-    style UC01 fill:#e1f5ff,stroke:#01579b,stroke-width:2px,color:#000
-    style UC02 fill:#fff3e0,stroke:#e65100,stroke-width:2px,color:#000
-    style UC03 fill:#e1f5ff,stroke:#01579b,stroke-width:2px,color:#000
-    style UC04 fill:#e1f5ff,stroke:#01579b,stroke-width:2px,color:#000
-    style UC05 fill:#f3e5f5,stroke:#4a148c,stroke-width:2px,color:#000
-    style UC06 fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px,color:#000
-    style UC07 fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px,color:#000
-    style UC08 fill:#ffebee,stroke:#b71c1c,stroke-width:2px,color:#000
-    style UC09 fill:#e0f2f1,stroke:#004d40,stroke-width:2px,color:#000
-    style UC10 fill:#fce4ec,stroke:#880e4f,stroke-width:2px,color:#000
-    style UC11 fill:#fce4ec,stroke:#880e4f,stroke-width:2px,color:#000
-    style UC12 fill:#ffebee,stroke:#b71c1c,stroke-width:2px,color:#000
-    style UC13 fill:#f1f8e9,stroke:#33691e,stroke-width:2px,color:#000
-    style UC14 fill:#f1f8e9,stroke:#33691e,stroke-width:2px,color:#000
-    style UC15 fill:#ede7f6,stroke:#311b92,stroke-width:2px,color:#000
-    style UC16 fill:#ede7f6,stroke:#311b92,stroke-width:2px,color:#000
-    style UC17 fill:#ffccbc,stroke:#bf360c,stroke-width:2px,color:#000
+    style UC01 fill:#e1f5ff,stroke:#01579b,stroke-width:2px,color:#000;
+    style UC02 fill:#fff3e0,stroke:#e65100,stroke-width:2px,color:#000;
+    style UC03 fill:#e1f5ff,stroke:#01579b,stroke-width:2px,color:#000;
+    style UC04 fill:#e1f5ff,stroke:#01579b,stroke-width:2px,color:#000;
+    style UC05 fill:#f3e5f5,stroke:#4a148c,stroke-width:2px,color:#000;
+    style UC06 fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px,color:#000;
+    style UC07 fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px,color:#000;
+    style UC08 fill:#ffebee,stroke:#b71c1c,stroke-width:2px,color:#000;
+    style UC09 fill:#e0f2f1,stroke:#004d40,stroke-width:2px,color:#000;
+    style UC10 fill:#fce4ec,stroke:#880e4f,stroke-width:2px,color:#000;
+    style UC11 fill:#fce4ec,stroke:#880e4f,stroke-width:2px,color:#000;
+    style UC12 fill:#ffebee,stroke:#b71c1c,stroke-width:2px,color:#000;
+    style UC13 fill:#f1f8e9,stroke:#33691e,stroke-width:2px,color:#000;
+    style UC14 fill:#f1f8e9,stroke:#33691e,stroke-width:2px,color:#000;
+    style UC15 fill:#ede7f6,stroke:#311b92,stroke-width:2px,color:#000;
+    style UC16 fill:#ede7f6,stroke:#311b92,stroke-width:2px,color:#000;
+    style UC17 fill:#ffccbc,stroke:#bf360c,stroke-width:2px,color:#000;
     
-    style UC_Auth fill:#f5f5f5,stroke:#616161,stroke-width:1px,stroke-dasharray: 5 5,color:#000
-    style UC_Notify fill:#f5f5f5,stroke:#616161,stroke-width:1px,stroke-dasharray: 5 5,color:#000
-    style UC_Persist fill:#f5f5f5,stroke:#616161,stroke-width:1px,stroke-dasharray: 5 5,color:#000
-    style UC_Load fill:#f5f5f5,stroke:#616161,stroke-width:1px,stroke-dasharray: 5 5,color:#000
+    style UC_Auth fill:#f5f5f5,stroke:#616161,stroke-width:1px,stroke-dasharray: 5 5,color:#000;
+    style UC_Notify fill:#f5f5f5,stroke:#616161,stroke-width:1px,stroke-dasharray: 5 5,color:#000;
+    style UC_Persist fill:#f5f5f5,stroke:#616161,stroke-width:1px,stroke-dasharray: 5 5,color:#000;
+    style UC_Load fill:#f5f5f5,stroke:#616161,stroke-width:1px,stroke-dasharray: 5 5,color:#000;
     
-    style User fill:#fff9c4,stroke:#f57f17,stroke-width:3px,color:#000
-    style System_Actor fill:#c8e6c9,stroke:#2e7d32,stroke-width:3px,color:#000
-    style System fill:#ffffff,stroke:#0277bd,stroke-width:3px,color:#000
+    style User fill:#fff9c4,stroke:#f57f17,stroke-width:3px,color:#000;
+    style System_Actor fill:#c8e6c9,stroke:#2e7d32,stroke-width:3px,color:#000;
+    style System fill:#ffffff,stroke:#0277bd,stroke-width:3px,color:#000;
 
 end
 ```
