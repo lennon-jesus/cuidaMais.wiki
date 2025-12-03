@@ -1,3 +1,5 @@
+## RF01
+mermaid
 sequenceDiagram
     actor Usuario
     participant Aplicacao
