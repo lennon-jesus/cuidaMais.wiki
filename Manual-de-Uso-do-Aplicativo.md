@@ -101,12 +101,15 @@ Para verificar o relatório de medicamentos de um dia específico:
 ```
 <img width="387" height="282" alt="image" src="https://github.com/user-attachments/assets/edadeddf-0b2b-4b2a-bf6e-5bc140938ee8" />
 
+---
 
 ### 2- Criar backup
 ```
 → Toque no botão (branco) "Criar backup".
 → Selecione uma pasta no seu dispositivo para armazená-lo.
 ```
+
+---
 
 ### 3- Restaurar backup
 ```
@@ -116,6 +119,8 @@ Para verificar o relatório de medicamentos de um dia específico:
 → Feche e reabra o app
 ```
 
+---
+
 ### 4- Reiniciar app
 ```
 Para remover todos dados registrados:
@@ -123,10 +128,10 @@ Para remover todos dados registrados:
 → Confirme com suas credenciais.
 → Confirme novamente no aviso exibido.
 → Feche e reabra o app
----
-
+```
 <img width="387" height="405" alt="image" src="https://github.com/user-attachments/assets/789e0ca3-11ef-4fdc-8ba1-f958f5a0e9fd" />
 
+---
 
 ## Campos do Formulário
 
