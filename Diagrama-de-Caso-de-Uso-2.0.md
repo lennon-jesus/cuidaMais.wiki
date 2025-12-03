@@ -2,10 +2,10 @@
 
 ```mermaid
 graph TB
-    subgraph System["🏥 CuidaMais - Medication Control System"]
+    subgraph System["Cuida+"]
         direction TB
         
-        %% Use Cases - Medication Management
+        %% Caso de Uso - Gerenciamento de Medicamentos
         UC01["<b>UC01</b><br/>Cadastrar Medicamento<br/>(RF01)"]
         UC02["<b>UC02</b><br/>Validar Campos Obrigatórios<br/>(RF02)"]
         UC03["<b>UC03</b><br/>Editar Medicamento<br/>(RF03)"]
@@ -16,31 +16,31 @@ graph TB
         UC08["<b>UC08</b><br/>Excluir Medicamento<br/>(RF08)"]
         UC09["<b>UC09</b><br/>Visualizar Rotina<br/>em Calendário<br/>(RF09)"]
         
-        %% Use Cases - Profile Management
+        %% Caso de Uso - Gerenciamento de Perfis
         UC10["<b>UC10</b><br/>Criar Perfil<br/>(RF10)"]
         UC11["<b>UC11</b><br/>Selecionar Perfil Ativo<br/>(RF11)"]
         UC12["<b>UC12</b><br/>Excluir Perfil<br/>(RF12)"]
         
-        %% Use Cases - Reporting
+        %% Caso de Uso - Relatório
         UC13["<b>UC13</b><br/>Gerar Relatório de<br/>Doses Passadas<br/>(RF13)"]
         UC14["<b>UC14</b><br/>Exportar Relatório<br/>(RF14)"]
         
-        %% Use Cases - System Management
+        %% Caso de Uso - Gerenciamento do Sistema
         UC15["<b>UC15</b><br/>Criar Backup Completo<br/>(RF15)"]
         UC16["<b>UC16</b><br/>Restaurar Sistema<br/>de Backup<br/>(RF16)"]
         UC17["<b>UC17</b><br/>Reinicializar Aplicativo<br/>Reset Geral<br/>(RF17)"]
         
-        %% Supporting Use Cases (Internal/System)
+        %% Outros Casos de Uso (Interno/Sistema)
         UC_Auth["<b>UC_Auth</b><br/>Autenticar Usuário<br/>(Biometria/PIN)"]
         UC_Notify["<b>UC_Notify</b><br/>Agendar Notificações"]
         UC_Persist["<b>UC_Persist</b><br/>Persistir Dados<br/>em Banco Local"]
         UC_Load["<b>UC_Load</b><br/>Carregar Dados<br/>do Banco"]
     
     %% Actors
-    User["👤<br/><b>Usuário Principal</b><br/>(Paciente/Responsável)"]
-    System_Actor["⚙️<br/><b>Sistema</b><br/>(Background Tasks)"]
+    User["<br/><b>Usuário Principal</b><br/>(Paciente/Responsável)"]
+    System_Actor["<br/><b>Sistema</b><br/>(Tarefas do background)"]
     
-    %% Relationships - User to Use Cases (Medication Management)
+    %% Relacionamentos - User to Use Cases (Medication Management)
     User -->|inclui| UC01
     User -->|inclui| UC03
     User -->|inclui| UC04
@@ -49,28 +49,28 @@ graph TB
     User -->|inclui| UC08
     User -->|inclui| UC09
     
-    %% Relationships - User to Use Cases (Profile Management)
+    %% Relacionamentos - User to Use Cases (Profile Management)
     User -->|inclui| UC10
     User -->|inclui| UC11
     User -->|inclui| UC12
     
-    %% Relationships - User to Use Cases (Reports)
+    %% Relacionamentos - User to Use Cases (Reports)
     User -->|inclui| UC13
     User -->|inclui| UC14
     
-    %% Relationships - User to Use Cases (System)
+    %% Relacionamentos - User to Use Cases (System)
     User -->|inclui| UC15
     User -->|inclui| UC16
     User -->|inclui| UC17
     
-    %% System Actor Relationships
+    %% Relacionamento de Atores do Sistema
     System_Actor -->|executa| UC05
     System_Actor -->|executa| UC_Auth
     System_Actor -->|executa| UC_Notify
     System_Actor -->|executa| UC_Persist
     System_Actor -->|executa| UC_Load
     
-    %% Include Relationships (Mandatory)
+    %% Include Relacionamentos (Obrigatório)
     UC01 -->|<<include>>| UC02
     UC01 -->|<<include>>| UC_Persist
     
@@ -110,7 +110,7 @@ graph TB
     UC17 -->|<<include>>| UC_Auth
     UC17 -->|<<include>>| UC_Persist
     
-    %% Extend Relationships (Optional)
+    %% Relacionamentos Extend (Opcional)
     UC01 -->|<<extend>>| UC06
     UC01 -->|<<extend>>| UC07
     
@@ -119,7 +119,7 @@ graph TB
     
     UC05 -->|<<extend>>| UC_Notify
     
-    %% Generalization Relationships
+    %% Relacionamentos Generalizados
     UC06 -.->|specializes| UC01
     UC07 -.->|specializes| UC01
 
