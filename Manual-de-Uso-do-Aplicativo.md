@@ -1,22 +1,22 @@
-# ⚡ Guia Rápido - CuidaMais
+#  Guia Rápido - CuidaMais
 
 ## Para Iniciantes - Os Primeiros 5 Passos
 
-### 1️⃣ Criar um Perfil
+### 1- Criar um Perfil
 ```
 Botão "Criar Perfil" 
 → Digite seu nome 
 → Toque "Criar"
 ```
 
-### 2️⃣ Selecionar o Perfil
+### 2- Selecionar o Perfil
 ```
 Dropdown "Selecione um perfil"
 → Escolha seu perfil
 → Fica destacado em azul
 ```
 
-### 3️⃣ Adicionar Medicamento
+### 3- Adicionar Medicamento
 ```
 Botão "Adicionar Medicamento"
 → Preencha:
@@ -27,14 +27,14 @@ Botão "Adicionar Medicamento"
 → Toque "Salvar"
 ```
 
-### 4️⃣ Receber Lembretes
+### 4- Receber Lembretes
 ```
 No horário cadastrado
 → Você recebe uma notificação
 → "Hora do Remédio - [Nome]"
 ```
 
-### 5️⃣ Marcar Dose Tomada
+### 5- Marcar Dose Tomada
 ```
 Expanda medicamento na lista
 → Toque "Tomada" (verde)
@@ -47,13 +47,13 @@ Expanda medicamento na lista
 
 | Campo | Obrigatório? | Exemplo |
 |-------|-------------|---------|
-| Nome | ✅ SIM | "Dipirona" |
-| Dosagem | ✅ SIM | "500mg" |
-| Horários | ✅ SIM (mín. 1) | "08:00, 13:00" |
-| Dias da Semana | ❌ NÃO | "Seg-Sex" |
-| Max. Doses | ❌ NÃO | "30" |
-| Imagem | ❌ NÃO | Foto da embalagem |
-| Observações | ❌ NÃO | "Tomar com água" |
+| Nome | SIM | "Dipirona" |
+| Dosagem | SIM | "500mg" |
+| Horários | SIM (mín. 1) | "08:00, 13:00" |
+| Dias da Semana | NÃO | "Seg-Sex" |
+| Max. Doses | NÃO | "30" |
+| Imagem | NÃO | Foto da embalagem |
+| Observações | NÃO | "Tomar com água" |
 
 ---
 
@@ -63,14 +63,14 @@ Expanda medicamento na lista
 |-------|-------|----------|
 | Tela Principal | "Criar Perfil" | Novo perfil |
 | Tela Principal | "Adicionar Medicamento" | Novo medicamento |
-| Medicamento | ✏️ Lápis | Edita medicamento |
-| Medicamento | 🗑️ Lixeira | Deleta medicamento |
+| Medicamento | Lápis | Edita medicamento |
+| Medicamento |Lixeira | Deleta medicamento |
 | Expandido | "Tomada" | Marca como tomado |
 | Expandido | "Esquecida" | Marca como esquecido |
 
 ---
 
-## 🚨 Erros Mais Comuns
+## Erros Mais Comuns
 
 | Erro | Solução |
 |------|---------|
@@ -83,7 +83,7 @@ Expanda medicamento na lista
 
 ---
 
-## ❓ Perguntas Rápidas
+## Perguntas Rápidas
 
 **P: Tenho 2 pessoas em casa, como faço?**
 A: Crie 2 perfis! Cada pessoa tem seu próprio.
@@ -105,7 +105,7 @@ A: Sim! O app é 100% offline.
 
 ---
 
-## 📋 Checklist: Seu Primeiro Medicamento
+## Checklist: Seu Primeiro Medicamento
 
 - [ ] Perfil criado e selecionado
 - [ ] Clicou em "Adicionar Medicamento"
@@ -116,16 +116,8 @@ A: Sim! O app é 100% offline.
 - [ ] Medicamento apareceu na lista
 - [ ] Recebeu notificação no horário
 
-**Parabéns! Você está pronto para usar o CuidaMais!** 🎉
+**Parabéns! Você está pronto para usar o CuidaMais!** 
 
 ---
 
-## 🔗 Referência Rápida
-
-- **Manual Completo**: Veja `MANUAL_DE_USUARIO.md`
-- **Dúvidas?**: Consulte a seção "Dúvidas Frequentes" do manual
-- **Erro?**: Procure na seção "Erros Comuns e Soluções"
-
----
-
-**Data:** Dezembro 2025
+**Data:** 03 de Dezembro de 2025
