@@ -46,7 +46,7 @@ Botão "Adicionar Medicamento"
 ```
 No horário cadastrado
 → Você recebe uma notificação
-→ "Hora do Remédio - [Nome]"
+→ "Hora de: [Nome]"
 ```
 
 <img width="307" height="123" alt="image" src="https://github.com/user-attachments/assets/0d88dd1a-68e2-4dc8-9463-7728b938eb48" />
