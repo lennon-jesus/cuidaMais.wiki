@@ -1,6 +1,6 @@
 # **Tecnologias Utilizadas e Suas Finalidades**
 
-**## 1. Plataforma e Linguagem**
+## **1. Plataforma e Linguagem**
 
 **Flutter**
 Framework utilizado para o desenvolvimento do aplicativo multiplataforma (Android e iOS), permitindo interface moderna e responsiva.
