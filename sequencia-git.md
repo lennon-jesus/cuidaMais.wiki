@@ -27,3 +27,34 @@ sequenceDiagram
         InterfaceHome ->> Usuario: Exibe interface inicial
     end
 ```
+
+---
+
+## RF01
+
+```mermaid
+sequenceDiagram
+    actor Usuario
+    participant Interface
+    participant Controlador
+    participant BancoDados
+    participant NotificationService
+
+    Usuario ->> Interface: _openForm()
+    Interface ->> Usuario: showDialog()
+    Usuario ->> Interface: TextField(), _pickImage()
+    Interface ->> Controlador: medName, medTimes, medDose
+    Controlador ->> Controlador: Validar Campos (RF02)
+
+    alt Dados inválidos
+        Controlador ->> Interface: Retorna erro
+        Interface ->> Usuario: Exibe mensagem de erro
+    else Dados válidos
+        Controlador ->> BancoDados: INSERT/UPDATE medicine
+        BancoDados -->> Controlador: Confirmação
+        Controlador ->> NotificationService: scheduleNotification()
+        NotificationService -->> Controlador: notificationId
+        Controlador ->> Interface: Cadastro bem-sucedido
+        Interface ->> Usuario: Exibe confirmação
+    end
+```
