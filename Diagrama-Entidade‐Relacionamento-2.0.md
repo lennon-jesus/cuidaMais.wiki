@@ -1,4 +1,4 @@
-## Diagrama Mermaid - Entidade-Relacionamento
+
 
 ```mermaid
 erDiagram
