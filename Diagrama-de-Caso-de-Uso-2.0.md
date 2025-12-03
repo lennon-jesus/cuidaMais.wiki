@@ -1,4 +1,4 @@
-# Diagrama de Caso de Uso
+
 ```mermaid
 ---
 title: Diagrama de Caso de Uso - App de Gerenciamento de Medicamentos
