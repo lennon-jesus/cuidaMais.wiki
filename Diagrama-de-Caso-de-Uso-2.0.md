@@ -1,12 +1,4 @@
-%% Use Case Diagram - CuidaMais
-%% Generated from:
-%% - lib/models/medic.dart
-%% - lib/models/profile.dart
-%% - lib/db/dbhelper.dart
-%% - lib/screens/home_screen.dart
-%% - lib/main.dart
-%% - Functional Requirements (RF01-RF17)
-%% - Class Diagram and ER Diagram
+
 
 ```mermaid
 graph TB
@@ -159,6 +151,9 @@ graph TB
     style User fill:#fff9c4,stroke:#f57f17,stroke-width:3px,color:#000
     style System_Actor fill:#c8e6c9,stroke:#2e7d32,stroke-width:3px,color:#000
     style System fill:#ffffff,stroke:#0277bd,stroke-width:3px,color:#000
+
+end
+```
 
 ---
 
