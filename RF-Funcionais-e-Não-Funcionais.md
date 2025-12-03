@@ -611,17 +611,17 @@ Armazenamento local do dispositivo e/ou compartilhamento externo.
 
 2. O sistema coleta:
 
- -- perfis cadastrados
+ - perfis cadastrados
 
- -- medicamentos
+ - medicamentos
 
- -- horários e lembretes associados
+ - horários e lembretes associados
 
- -- preferências de tema
+ - preferências de tema
 
- -- flags como seenWelcome
+ - flags como seenWelcome
 
- -- futuras tabelas, caso existam
+ - futuras tabelas, caso existam
 
 3. Os dados são combinados em um único JSON.
 
@@ -687,8 +687,6 @@ Banco de dados local e ambientes de configuração (SharedPreferences, tema, lis
 11. Caso existam notificações, agenda novamente.
 
 **Pré-condição:**
-- Deve existir um arquivo .cuidabkp válido.
-
 - O usuário deve autorizar a substituição do estado atual.
 
 **Pós-condição:**
@@ -746,6 +744,56 @@ Processo irreversível sem backup.
 
 ---
 
+## RF18 – Gerenciar Tela de Boas-vindas no Primeiro Acesso
+
+**Função:**
+O sistema deve exibir uma tela de boas-vindas (onboarding) apenas na primeira vez que o usuário abre o aplicativo, liberando o acesso direto à tela inicial nos acessos seguintes.
+
+**Descrição:**
+Ao iniciar o aplicativo, o sistema deve consultar o armazenamento local (SharedPreferences) para verificar se a tela de boas-vindas já foi exibida anteriormente. Caso seja o primeiro acesso, a tela de onboarding deve ser apresentada com informações introdutórias, permitindo ao usuário avançar pelas páginas e finalizar o processo. Ao concluir, o sistema deve registrar a informação seenWelcome = true e então navegar para a HomeScreen. Em acessos futuros, o aplicativo deve ignorar a tela de boas-vindas e ir diretamente para a tela principal.
+
+**Entradas:**
+Estado salvo da chave: seenWelcome
+
+**Origem:**
+Armazenamento interno (SharedPreferences) e ações do usuário na interface.
+
+**Saída:**
+- Exibição da tela de onboarding (se aplicável)
+- Salvamento do estado seenWelcome = true
+- Acesso à HomeScreen
+
+**Destino:**
+- Interface do usuário
+- Armazenamento local (SharedPreferences)
+
+**Ação:**
+
+1. Sistema: Executa main() e inicializa configurações (tema, notificações, timezone).
+
+2. Sistema: Consulta SharedPreferences.getBool("seenWelcome").
+
+3. Se for false (primeiro acesso):
+- Sistema exibe a OnboardingScreen.
+- Usuário visualiza as páginas explicativas.
+- Usuário conclui o onboarding (botão “Começar” ou “Pular”).
+- Sistema grava setBool("seenWelcome", true).
+- Sistema navega para a HomeScreen.
+
+4. Se for true (usuário recorrente):
+- Sistema navega diretamente para a HomeScreen.
+
+**Pré-condição:**
+Aplicativo iniciado corretamente e acesso ao SharedPreferences.
+
+**Pós-condição:**
+O status seenWelcome = true permanece persistido e o onboarding não é exibido novamente.
+
+**Efeitos Colaterais:**
+Caso o usuário limpe os dados do app ou reinstale, o onboarding será exibido novamente.
+
+---
+
 # Requisitos Não Funcionais
 
 ## Usabilidade
@@ -772,7 +820,7 @@ Processo irreversível sem backup.
 ## Acessibilidade
 - O sistema deve utilizar fontes legíveis e contraste adequado, facilitando leitura para idosos e pessoas com limitações visuais. 
 
---- 
+---
 
 ## Integridade do Backup
 
