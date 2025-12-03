@@ -1,4 +1,4 @@
-#  Guia Rápido - CuidaMais
+#  Guia Rápido - Cuida+
 
 ## Inicialização
 
