@@ -1,5 +1,5 @@
 ## RF01
-mermaid
+```mermaid
 sequenceDiagram
     actor Usuario
     participant Aplicacao
@@ -26,3 +26,4 @@ sequenceDiagram
         Aplicacao ->> InterfaceHome: show HomeScreen()
         InterfaceHome ->> Usuario: Exibe interface inicial
     end
+```
