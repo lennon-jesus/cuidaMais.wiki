@@ -1,65 +1,30 @@
-
-```mermaid
----
-title: Diagrama de Caso de Uso - App de Gerenciamento de Medicamentos
----
-flowchart LR
- subgraph subGraph0["Gerenciar Medicamentos"]
-  direction TB
-   UC1("Cadastrar Medicamento")
-   UC2("Consultar Medicamentos")
-   UC3("Editar Medicamento")
-   UC4("Excluir Medicamento")
- end
-
- subgraph subGraph1["Funções de Suporte"]
-  direction TB
-   S1("Validar Campos")
-   S2("Adicionar Observações")
-   S3("Adicionar Imagem")
- end
-
- subgraph subGraph2["Módulos Adicionais"]
-  direction TB
-   M1("Consultar Calendário")
-   M2("Notificar Medicamento")
- end
-
- subgraph subGraph4["Gerenciar Perfis"]
-  direction TB
-   P1("Criar Perfil")
-   P2("Selecionar Perfil Ativo")
-   P3("Excluir Perfil")
- end
-
- subgraph subGraph3["Sistema Cuida+"]
-    subGraph0
-    subGraph1
-    subGraph2
-    subGraph4
- end
-
-  Usuário["Usuário"] -- "RF01" --> UC1
-  Usuário -- "RF04" --> UC2
-  Usuário -- "RF03" --> UC3
-  Usuário -- "RF08" --> UC4
-  Usuário -- "RF09" --> M1
-  Usuário -- "RF10" --> P1
-  Usuário -- "RF11" --> P2
-  Usuário -- "RF12" --> P3
+Ator Principal: Usuário Principal
+Pré-condições:
+  - Perfil ativo deve estar selecionado (UC11)
   
-  UC1 -. "RF02" .-> S1
-  UC1 -. "RF06" .-> S2
-  UC1 -. "RF07" .-> S3
-  
-  UC3 -. "RF02" .-> S1
-  UC3 -. "RF06" .-> S2
-  UC3 -. "RF07" .-> S3
-  
-  UC1 -- "RF05" --> M2
-  UC3 -- "RF05" --> M2
-  UC4 -- "RF05" --> M2
-  
-  M2 ----> Notifier["Sistema de Notificações"]
+Fluxo Principal:
+  1. Usuário clica em "Adicionar Medicamento"
+  2. Sistema exibe formulário em HomeScreen._openForm()
+  3. Usuário preenche: nome, dosagem, horários, dias
+  4. Usuário pode adicionar descrição (UC06)
+  5. Usuário pode adicionar imagem (UC07)
+  6. Usuário clica "Salvar"
+  7. Sistema valida campos (UC02)
+  8. Sistema persiste medicamento (UC_Persist)
+  9. Sistema agenda notificações (UC05, UC_Notify)
+  10. Sistema atualiza lista (UC04)
 
-```
+Fluxo Alternativo (Validação Falha):
+  - Em passo 7: Se validação falha, retorna erro e mantém formulário
+  - Origem: home_screen.dart:305-315
+
+Pós-condições:
+  - Medicamento criado no banco de dados
+  - Notificações agendadas para todos os dias/horários configurados
+  - Lista de medicamentos atualizada na UI
+  
+Origem do Código:
+  - home_screen.dart:165-200 (formulário)
+  - home_screen.dart:230-270 (persistência)
+  - dbhelper.dart:45-60 (inserção no banco)
+  - main.dart:80-120 (agendamento de notificações)
