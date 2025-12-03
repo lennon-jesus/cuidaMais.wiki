@@ -71,33 +71,6 @@ Representa os medicamentos cadastrados no sistema, associados a um perfil.
 
 ---
 
-## SQL - Criação das Tabelas
-
-```sql
-CREATE TABLE IF NOT EXISTS profiles(
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT NOT NULL
-);
-
-CREATE TABLE IF NOT EXISTS medicine(
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    medName TEXT,
-    medDose TEXT,
-    medTimes TEXT,
-    imagePath TEXT,
-    observations TEXT,
-    daysOfWeek TEXT,
-    maxDoses INTEGER,
-    takenDoses TEXT,
-    profileId INTEGER,
-    FOREIGN KEY (profileId) REFERENCES profiles(id)
-);
-```
-
-**Arquivo:** `lib/db/dbhelper.dart` (linhas 15-30)
-
----
-
 ## Arquivos Fonte Analisados
 
 | Arquivo | Linhas Analisadas | Conteúdo |
